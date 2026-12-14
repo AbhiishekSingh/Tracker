@@ -1,0 +1,11 @@
+# secrets and local files — never commit
+backend/.env
+*.env.local
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+*.log
+.DS_Store
