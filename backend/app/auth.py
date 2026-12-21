@@ -1,4 +1,9 @@
-"""Sign-in with email + password, a signed session cookie, and roles (admin, editor, viewer)."""
+"""Sign-in with email + password, a signed session cookie, and roles.
+  admin     everything, including people and settings
+  manager   edit rows; confirm tasks or report issues on them
+  developer edit rows; tick Developed, Tested and Live on tasks
+  viewer    read only
+"""
 import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -13,7 +18,8 @@ from .db import SessionLocal, User
 
 COOKIE = "q1t_session"
 ph = PasswordHasher()
-ROLES = ("admin", "editor", "viewer")
+ROLES = ("admin", "manager", "developer", "viewer")
+WRITERS = ("admin", "manager", "developer")
 
 
 def hash_pw(pw: str) -> str:
@@ -72,7 +78,7 @@ def require_write(request: Request, u: User = Depends(current_user)) -> User:
     # Same-site cookie plus this header blocks cross-site form posts.
     if request.headers.get("x-requested-with") != "q1t":
         raise HTTPException(403, "Missing request header")
-    if u.role not in ("admin", "editor"):
+    if u.role not in WRITERS:
         raise HTTPException(403, "You have view-only access")
     return u
 

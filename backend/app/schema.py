@@ -22,7 +22,7 @@ OPTIONS = {
 SECTIONS = {
     "feedback": {"point": ("text", None), "priority": ("sel", "prio"), "status": ("sel", "fstatus"), "phase": ("sel", "phase"),
                  "assignedTo": ("text", None), "raisedOn": ("date", None), "raisedBy": ("text", None), "module": ("text", None),
-                 "version": ("text", None), "resolution": ("text", None)},
+                 "version": ("text", None), "resolution": ("text", None), "task": ("text", None)},
     "proto": {"version": ("text", None), "status": ("sel", "review"), "reviewedBy": ("text", None), "reviewDate": ("date", None),
               "sharedOn": ("date", None), "link": ("text", None), "notes": ("text", None)},
     "modules": {"name": ("text", None), "layer": ("sel", "layer"), "status": ("sel", "mstatus"), "developer": ("text", None),
@@ -33,11 +33,14 @@ SECTIONS = {
                 "date": ("date", None), "tester": ("text", None), "bug": ("text", None), "notes": ("text", None)},
     "deployment": {"env": ("sel", "env"), "version": ("text", None), "status": ("sel", "dstatus"), "date": ("date", None),
                    "host": ("text", None), "by": ("text", None), "rollback": ("text", None), "notes": ("text", None)},
+    # Tasks: features inside a module. The four checkpoints (dev, test, live, mgr) are NOT editable here;
+    # they change only through store.check_task / raise_issue, which enforce who may tick what.
+    "tasks": {"title": ("text", None), "module": ("text", None), "assignee": ("text", None), "notes": ("text", None)},
     "credentials": {"system": ("text", None), "env": ("sel", "env"), "type": ("sel", "ctype"), "user": ("text", None),
                     "store": ("text", None), "owner": ("text", None), "rotated": ("date", None), "notes": ("text", None)},
 }
 TITLE = {"feedback": "point", "proto": "version", "modules": "name", "integrations": "service",
-         "testing": "scenario", "deployment": "version", "credentials": "system"}
+         "testing": "scenario", "deployment": "version", "credentials": "system", "tasks": "title"}
 
 PROJECT_FIELDS = {"name": ("text", None), "status": ("sel", "pstatus"), "client": ("text", None), "lead": ("text", None),
                   "start": ("date", None), "golive": ("date", None), "stack": ("text", None), "repo": ("text", None),
@@ -79,3 +82,29 @@ def check_no_secrets(section: str, fields: dict):
     for k, v in fields.items():
         if isinstance(v, str) and SECRET_RE.search(v):
             raise ValidationError("That looks like a password or secret key. Store only the key name and where it is kept.")
+
+
+# Task checkpoints, in order, and which roles may set each one.
+STEPS = ("dev", "test", "live", "mgr")
+STEP_NAME = {"dev": "Developed", "test": "Tested", "live": "Live", "mgr": "Manager check"}
+STEP_ROLES = {"dev": {"admin", "developer", "claude"}, "test": {"admin", "developer"}, "live": {"admin", "developer"},
+              "mgr": {"admin", "manager"}}
+
+
+def task_state(d: dict) -> str:
+    """One word for where a task stands."""
+    m = (d.get("mgr") or {}).get("state")
+    if m == "Issue" and not d.get("dev"):
+        return "Issue"  # sent back by the manager; becomes "Needs testing" etc. once re-developed
+    if m == "Confirmed":
+        return "Confirmed"
+    if d.get("live"):
+        return "Awaiting manager"
+    t = (d.get("test") or {}).get("result")
+    if t == "Fail":
+        return "Test failed"
+    if t == "Pass":
+        return "Ready to go live"
+    if d.get("dev"):
+        return "Needs testing"
+    return "Not developed"

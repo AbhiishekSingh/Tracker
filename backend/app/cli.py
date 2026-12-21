@@ -18,11 +18,12 @@ def main():
     cu = sub.add_parser("create-user", help="Create a user (asks for the password)")
     cu.add_argument("--email", required=True)
     cu.add_argument("--name", required=True)
-    cu.add_argument("--role", default="admin", choices=["admin", "editor", "viewer"])
+    cu.add_argument("--role", default="admin", choices=["admin", "manager", "developer", "viewer"])
     rp = sub.add_parser("reset-password", help="Set a new password for a user")
     rp.add_argument("--email", required=True)
     ij = sub.add_parser("import-json", help="Import data exported from the claude.ai tracker")
     ij.add_argument("path")
+    ij.add_argument("--only-new", action="store_true", help="Add rows that do not exist yet; never change existing ones")
     sub.add_parser("new-secret", help="Print a random value for TRACKER_SECRET_KEY / TRACKER_MCP_TOKEN")
     a = ap.parse_args()
 
@@ -54,7 +55,7 @@ def main():
     elif a.cmd == "import-json":
         from .store import import_state
         with open(a.path, encoding="utf-8") as f:
-            print(import_state(json.load(f), "Import"))
+            print(import_state(json.load(f), "Import", only_new=a.only_new))
 
 
 if __name__ == "__main__":

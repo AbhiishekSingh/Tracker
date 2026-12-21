@@ -6,9 +6,10 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 
-from .db import Change, Item, Project, SessionLocal
+from .config import UPLOAD_DIR
+from .db import Attachment, Change, Item, Project, SessionLocal, TaskNote
 from .events import bus
-from .schema import PROJECT_FIELDS, SECTIONS, TITLE, ValidationError, check_no_secrets, clean
+from .schema import PROJECT_FIELDS, SECTIONS, STEPS, TITLE, ValidationError, check_no_secrets, clean, task_state
 
 IST = timezone(timedelta(hours=5, minutes=30))
 CLOSED = {"Done", "Deferred", "Rejected"}
@@ -120,8 +121,20 @@ def delete_item(item_id: str, who: str, via: str = "web"):
         if not it:
             return
         _log(s, who, via, "item", it.id, "delete", item_out(it), None, title_of(it.section, it.data or {}))
+        files = []
+        if it.section == "tasks":
+            files = [a.path for a in s.scalars(select(Attachment).where(Attachment.task_id == it.id)).all()]
+            for a in s.scalars(select(Attachment).where(Attachment.task_id == it.id)).all():
+                s.delete(a)
+            for n in s.scalars(select(TaskNote).where(TaskNote.task_id == it.id)).all():
+                s.delete(n)
         s.delete(it)
         s.commit()
+    for f in files:
+        try:
+            (UPLOAD_DIR / f).unlink(missing_ok=True)
+        except OSError:
+            pass
     bus.publish({"t": "delete", "id": item_id})
 
 
@@ -129,23 +142,26 @@ def stats(pid: str, items: list[dict]) -> dict:
     mine = [x for x in items if x["p"] == pid]
     sec = lambda n: [x for x in mine if x["s"] == n]
     m, f, t, i, pr = sec("modules"), sec("feedback"), sec("testing"), sec("integrations"), sec("proto")
+    tk = [task_state(x) for x in sec("tasks")]
     done = sum(1 for x in m if x.get("status") == "Done")
     last = sorted(pr, key=lambda x: x.get("ord", 0))[-1] if pr else None
     return {"modules": f"{done}/{len(m)} done", "openFeedback": sum(1 for x in f if x.get("status") not in CLOSED),
             "highOpen": sum(1 for x in f if x.get("priority") == "High" and x.get("status") not in CLOSED),
             "failedTests": sum(1 for x in t if x.get("result") == "Fail"),
             "integrationsLive": f"{sum(1 for x in i if x.get('status') == 'Live')}/{len(i)}",
-            "prototype": "Not Started" if not last else (last.get("status") or "Not Reviewed")}
+            "prototype": "Not Started" if not last else (last.get("status") or "Not Reviewed"),
+            "tasks": f"{tk.count('Confirmed')}/{len(tk)} confirmed", "taskIssues": tk.count("Issue"),
+            "tasksAwaitingManager": tk.count("Awaiting manager")}
 
 
-def import_state(payload: dict, who: str) -> dict:
-    """Load data exported from the claude.ai version. Existing rows with the same id are replaced."""
+def import_state(payload: dict, who: str, only_new: bool = False) -> dict:
+    """Load exported data. Existing rows with the same id are replaced, or skipped when only_new is set."""
     projects, items = payload.get("projects") or [], payload.get("items") or []
     np = ni = 0
     with SessionLocal() as s:
         for p in projects:
             pid = str(p.get("id", "")).strip()
-            if not pid:
+            if not pid or (only_new and s.get(Project, pid) is not None):
                 continue
             data = clean({k: v for k, v in p.items()}, PROJECT_FIELDS)
             row = s.get(Project, pid) or Project(id=pid, data={})
@@ -159,7 +175,23 @@ def import_state(payload: dict, who: str) -> dict:
             sec, pid, iid = x.get("s"), x.get("p"), str(x.get("id", "")).strip()
             if sec not in SECTIONS or not iid or not s.get(Project, pid):
                 continue
+            if only_new and s.get(Item, iid) is not None:
+                continue
             data = clean({k: v for k, v in x.items()}, SECTIONS[sec])
+            if sec == "tasks":
+                # Checkpoints are kept only when well-formed: {"by": "...", "at": "..."} (+ result / state).
+                for k in STEPS:
+                    v = x.get(k)
+                    if isinstance(v, dict) and v.get("by") and v.get("at"):
+                        keep = {"by": str(v["by"])[:120], "at": str(v["at"])[:20]}
+                        if k == "test" and v.get("result") in ("Pass", "Fail"):
+                            keep["result"] = v["result"]
+                        if k == "mgr" and v.get("state") in ("Confirmed", "Issue"):
+                            keep["state"] = v["state"]
+                        if (k == "test" and "result" not in keep) or (k == "mgr" and "state" not in keep):
+                            continue
+                        data[k] = keep
+                data["round"] = int(x.get("round") or 1)
             row = s.get(Item, iid) or Item(id=iid, project_id=pid, section=sec, data={})
             row.project_id, row.section, row.ord, row.data = pid, sec, int(x.get("ord") or 0), data
             row.updated_at = x.get("updatedAt") or ""

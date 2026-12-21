@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--h);letter-spacing:-.02em;margin:0;font-weight:700}
 .btn.dan{background:var(--r);color:#fff;border-color:transparent}
 .btn svg{width:17px;height:17px}
 .mobnav{display:none}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.mobnav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}.mobnav .ni{width:auto;white-space:nowrap}.top{padding:12px 16px}.srch{min-width:0}.srch span,.srch kbd{display:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.mobnav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}.mobnav .ni{width:auto;white-space:nowrap;flex:none}.top{padding:12px 16px}.srch{min-width:0}.srch span,.srch kbd{display:none}}
 main{padding:26px 28px 70px;max-width:1320px;width:100%;margin:0 auto}
 @media(max-width:600px){main{padding:18px 14px 60px}}
 </style>
@@ -126,7 +126,7 @@ main{padding:26px 28px 70px;max-width:1320px;width:100%;margin:0 auto}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 22px;margin:0}
 .facts dt{font-size:12px;color:var(--mute);font-weight:600}
 .facts dd{margin:2px 0 0;overflow-wrap:anywhere;font-size:14.5px}
-.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-bottom:16px}
 .mini{padding:14px 16px}
 .mini small{color:var(--mute);font-size:12.5px;font-weight:600}
 .mini b{display:block;font:800 26px/1.15 var(--h);margin-top:4px}
@@ -202,7 +202,90 @@ body.ro #addRow,body.ro #addProject,body.ro #editP{display:none}
 @media(max-width:600px){#meName{display:none}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--inv);color:var(--invk);padding:11px 18px;border-radius:14px;font-weight:600;z-index:50;box-shadow:var(--sh);max-width:90vw}
 </style>
+<style>
+.tk{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important}
+.mod{margin-bottom:12px;overflow:hidden}
+.mh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.mh:hover{background:var(--glass2)}
+.mh .chev{width:18px;height:18px;transition:transform .15s;color:var(--mute)}
+.mod.shut .chev{transform:rotate(-90deg)}
+.mh h3{font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mh .sm{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mh .pg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap}
+.mh .pg .stk{width:120px;margin:0}
+.mod.shut .tt,.mod.shut .mfoot{display:none}
+.tt{width:100%;border-top:1px solid var(--line)}
+.tt th{padding:9px 10px;font-size:11.5px}
+.tt th.c,.tt td.c{text-align:center;width:76px;padding-left:4px;padding-right:4px}
+.tt td{padding:9px 10px;vertical-align:middle}
+.tt .tn{font-weight:500;font-size:14.5px}
+.tt .tm{font-size:12px;color:var(--mute);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ck{width:34px;height:34px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--mute) 70%,transparent);background:none;display:inline-grid;place-items:center;cursor:pointer;color:var(--mute);font-weight:800;font-size:15px;padding:0}
+.ck:hover{border-color:var(--ink)}
+.ck.ok{border:0;background:var(--g);color:#fff}
+.ck.no{border:0;background:var(--r);color:#fff}
+.ck.wait{border-style:solid;border-color:var(--p);color:var(--p)}
+.ck.lock{opacity:.35;cursor:pointer}
+.ck svg{width:16px;height:16px}
+.mfoot{padding:8px 12px;border-top:1px solid var(--line)}
+.mfoot button{border:0;background:none;color:var(--mute);cursor:pointer;font-weight:600;padding:6px 8px;border-radius:9px;min-height:36px}
+.mfoot button:hover{background:var(--glass2);color:var(--ink)}
+.rd{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--o)}
+.tkleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:2px 2px 12px;align-items:center}
+.tkleg span{display:inline-flex;gap:6px;align-items:center}
+.tkleg i{width:9px;height:9px;border-radius:3px}
+@media(max-width:640px){.mh{grid-template-columns:auto minmax(0,1fr)}.mh .pg{grid-column:2}.tt th.c,.tt td.c{width:46px}.ck{width:30px;height:30px}.tt th.c{font-size:10px}}
+/* task drawer */
+.tkd .crumb2{color:var(--mute);font-size:13px;margin-bottom:4px}
+.tkd h3{margin-bottom:10px;font-size:22px}
+.tkd .tmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mute)}
+.steps{display:grid;gap:8px;margin:6px 0 4px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+.step b{display:block;font-size:14.5px}
+.step small{color:var(--mute);font-size:12.5px}
+.step .sa{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.step .sa .btn{min-height:34px;padding:6px 12px;font-size:13.5px;box-shadow:none}
+.btn.ok{background:var(--g);color:#fff;border-color:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hint{font-size:12.5px;color:var(--mute)}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;background:var(--glass);display:grid;gap:10px}
+.box.red{border-color:color-mix(in srgb,var(--r) 45%,transparent);background:color-mix(in srgb,var(--r) 7%,transparent)}
+.box.grn{border-color:color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 7%,transparent)}
+.box textarea{min-height:84px;width:100%;resize:vertical}
+.box .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:13.5px;border:1px dashed var(--line);padding:8px 12px;border-radius:12px;min-height:40px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick:focus-within{outline:2px solid var(--ink)}
+.flist{display:grid;gap:6px;font-size:13px}
+.flist div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.flist .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;border-radius:99px;background:var(--glass2);overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .2s}
+.flist button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;padding:2px 6px}
+.tl{display:grid;gap:10px;margin-top:8px}
+.tl .rnd{font-size:12px;font-weight:700;color:var(--mute);margin-top:6px}
+.nt{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--glass)}
+.nt.issue{border-color:color-mix(in srgb,var(--r) 45%,transparent);background:color-mix(in srgb,var(--r) 7%,transparent)}
+.nt.confirm{border-color:color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 7%,transparent)}
+.nt .nh{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
+.nt .nh b{color:var(--ink);font-size:13.5px}
+.nt p{margin:6px 0 0;white-space:pre-wrap;font-size:14.5px;overflow-wrap:anywhere}
+.nt.check{border:0;background:none;padding:2px 4px;font-size:12.5px;color:var(--mute)}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.media .mf{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;min-height:90px;display:grid}
+.media .mf.vid{grid-column:1/-1}
+.media img{width:100%;height:120px;object-fit:cover;display:block;cursor:zoom-in}
+.media video{width:100%;max-height:340px;display:block;background:#000}
+.media .cap{position:absolute;left:0;right:0;bottom:0;padding:4px 8px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.media .cap a,.media .cap button{pointer-events:auto;color:#fff}
+.media .proc{display:grid;place-items:center;color:#ddd;font-size:13px;padding:22px 10px;text-align:center}
+.media .x{border:0;background:rgba(0,0,0,.55);border-radius:8px;cursor:pointer;font-size:12px;padding:1px 7px}
+.vid .cap{position:static;background:none;color:var(--mute);background:var(--bg2);pointer-events:auto}
+.vid .cap a,.vid .cap button{color:var(--ink)}
+.vid .x{background:var(--glass2)}
+</style>
 <dialog id="dlg" class="drawer"><div><form id="frm"></form></div></dialog>
+<dialog id="tdlg" class="drawer"><div class="tkd" id="tbody"></div></dialog>
 <dialog id="pal" class="pal"><div><input id="kq" placeholder="Search projects, feedback, modules, tests…" aria-label="Search"><ul id="kr"></ul></div></dialog>
 <dialog id="set" class="drawer"><div><h3>Settings</h3>
 <p class="sl">Appearance</p><div class="seg" id="mode"><button data-m="dark">Dark</button><button data-m="light">Light</button><button data-m="auto">Match device</button></div>
@@ -211,7 +294,7 @@ body.ro #addRow,body.ro #addProject,body.ro #editP{display:none}
 <div id="adminBox" hidden>
 <p class="sl">Connect Claude</p><div class="note2">In claude.ai open <b>Settings → Connectors → Add custom connector</b>, name it "Q1SSL Tracker" and paste this URL. Keep it secret: anyone with it can change the tracker.</div><div style="display:flex;gap:8px;margin-top:8px"><input class="in" id="connUrl" readonly style="flex:1"><button class="btn" id="copyConn">Copy</button></div>
 <p class="sl">Team</p><div id="users"></div>
-<form id="uf" class="fg" style="margin-top:10px"><label>Name<input class="in" name="name" required></label><label>Email<input class="in" name="email" type="email" required></label><label>Role<select class="in" name="role"><option value="editor">Editor (can edit)</option><option value="viewer">Viewer (read only)</option><option value="admin">Admin</option></select></label><label>Temporary password (10+)<input class="in" name="password" minlength="10" required></label><div><button class="btn">Add person</button></div></form>
+<form id="uf" class="fg" style="margin-top:10px"><label>Name<input class="in" name="name" required></label><label>Email<input class="in" name="email" type="email" required></label><label>Role<select class="in" name="role"><option value="developer">Developer — ticks Developed, Tested, Live</option><option value="manager">Manager — confirms or reports issues</option><option value="viewer">Viewer — read only</option><option value="admin">Admin — everything</option></select></label><label>Temporary password (10+)<input class="in" name="password" minlength="10" required></label><div><button class="btn">Add person</button></div></form>
 <p class="sl">Import data</p><div class="note2">Paste the JSON copied from the claude.ai tracker (Settings → Copy all data). Rows with the same id are replaced.</div><textarea class="in" id="impTxt" style="width:100%;min-height:90px;margin-top:8px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="impBtn">Import</button><button class="btn" id="expBtn">Copy all data</button></div>
 </div>
 <div class="acts"><button class="btn" id="logout">Sign out</button><button class="btn pri" id="setClose">Done</button></div></div></dialog>
@@ -232,8 +315,8 @@ const link=v=>{v=String(v||'');return /^https:\/\//.test(v)?`<a href="${esc(v)}"
 const ic={dash:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>',act:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',plus:'<path d="M12 5v14M5 12h14"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 9h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 2z"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
 
-const O={pstatus:['Planning','Prototype','Prototype Review','In Development','Testing','UAT','Live','On Hold'],phase:['Prototype Review','Development','UAT','Post Go-Live'],prio:['High','Medium','Low'],fstatus:['Open','Accepted','In Progress','Done','Deferred','Rejected'],review:['Pending Review','Changes Requested','Approved','Rejected'],layer:['Frontend','Backend','Database','API','Mobile','DevOps'],mstatus:['Not Started','In Progress','Code Review','Done','Blocked'],istatus:['Planned','In Progress','Sandbox Done','Live','Issue'],ienv:['Sandbox','Production','Both'],ttype:['Unit','Integration','Functional','UAT','Regression','Security','Performance'],result:['Not Run','Pass','Fail','Blocked'],env:['Dev','Staging','Production'],dstatus:['Planned','Deployed','Failed','Rolled Back'],ctype:['Admin Login','Database','SSH / Server','API Key','Cloud Console','Email / SMTP','Other']};
-const TONE={Done:'g',Live:'g',Pass:'g',Approved:'g',Deployed:'g',Production:'g','In Progress':'b','In Development':'b','Code Review':'y','Pending Review':'y','Sandbox Done':'y','Prototype Review':'y',Medium:'y',Sandbox:'y',Staging:'y','Not Reviewed':'y',Blocked:'r',Fail:'r',Failed:'r',Issue:'r',High:'r',Rejected:'r','On Hold':'r','Changes Requested':'o','Rolled Back':'o',UAT:'o',Deferred:'o',Accepted:'p',Testing:'p',Prototype:'p'};
+const O={pstatus:['Planning','Prototype','Prototype Review','In Development','Testing','UAT','Live','On Hold'],phase:['Prototype Review','Development','UAT','Post Go-Live'],prio:['High','Medium','Low'],fstatus:['Open','Accepted','In Progress','Done','Deferred','Rejected'],review:['Pending Review','Changes Requested','Approved','Rejected'],layer:['Frontend','Backend','Database','API','Mobile','DevOps'],mstatus:['Not Started','In Progress','Code Review','Done','Blocked'],istatus:['Planned','In Progress','Sandbox Done','Live','Issue'],ienv:['Sandbox','Production','Both'],ttype:['Unit','Integration','Functional','UAT','Regression','Security','Performance'],result:['Not Run','Pass','Fail','Blocked'],env:['Dev','Staging','Production'],dstatus:['Planned','Deployed','Failed','Rolled Back'],ctype:['Admin Login','Database','SSH / Server','API Key','Cloud Console','Email / SMTP','Other'],tstate:['Not developed','Needs testing','Test failed','Ready to go live','Awaiting manager','Issue','Confirmed']};
+const TONE={Done:'g',Live:'g',Pass:'g',Approved:'g',Deployed:'g',Production:'g','In Progress':'b','In Development':'b','Code Review':'y','Pending Review':'y','Sandbox Done':'y','Prototype Review':'y',Medium:'y',Sandbox:'y',Staging:'y','Not Reviewed':'y',Blocked:'r',Fail:'r',Failed:'r',Issue:'r',High:'r',Rejected:'r','On Hold':'r','Changes Requested':'o','Rolled Back':'o',UAT:'o',Deferred:'o',Accepted:'p',Testing:'p',Prototype:'p','Not developed':'n','Needs testing':'b','Test failed':'r','Ready to go live':'y','Awaiting manager':'p',Confirmed:'g'};
 const HUE={g:'var(--g)',r:'var(--r)',y:'var(--y)',b:'var(--b)',o:'var(--o)',p:'var(--p)',n:'var(--mute)'};
 const tone=v=>TONE[v]||'n';
 const pill=v=>v?`<span class="pill c-${tone(v)}">${esc(v)}</span>`:'';
@@ -241,6 +324,7 @@ const CLOSED=['Done','Deferred','Rejected'];
 const PCOL=['#f4f4f5','#22c55e','#60a5fa','#f5b100','#a78bfa','#fb923c','#ef4444','#2dd4bf'];
 
 const SEC=[
+ {id:'tasks',name:'Tasks',one:'task',t:'title',f:[['title','Task / feature','area',0,1],['module','Module','modsel',0,1],['assignee','Developer','text',0,1],['notes','Notes','area']]},
  {id:'feedback',name:'Feedback',one:'feedback point',t:'point',board:'status',bo:'fstatus',f:[['point','Point / feedback','area',0,1],['priority','Priority','sel','prio',1],['status','Status','sel','fstatus',1],['phase','Phase','sel','phase',1],['assignedTo','Assigned to','text',0,1],['raisedOn','Raised on','date',0,1],['raisedBy','Raised by','text'],['module','Module','text'],['version','Prototype version','text'],['resolution','Resolution / notes','area']]},
  {id:'proto',name:'Prototypes',one:'prototype version',t:'version',f:[['version','Version','text',0,1],['status','Review status','sel','review',1],['reviewedBy','Reviewed by','text',0,1],['reviewDate','Review date','date',0,1],['sharedOn','Shared on','date'],['link','Prototype link','text',0,1],['notes','Notes','area']]},
  {id:'modules',name:'Modules',one:'module',t:'name',board:'status',bo:'mstatus',f:[['name','Module','text',0,1],['layer','Layer','sel','layer',1],['status','Status','sel','mstatus',1],['developer','Developer','text',0,1],['start','Start','date'],['due','Due','date',0,1],['notes','Description / notes','area']]},
@@ -253,7 +337,7 @@ const SECM=Object.fromEntries(SEC.map(s=>[s.id,s]));
 const PF=[['name','Project name','text'],['status','Status','sel','pstatus'],['client','Client','text'],['lead','Project lead','text'],['start','Start date','date'],['golive','Target go-live','date'],['stack','Tech stack','text'],['repo','Repo URL','text'],['staging','Staging URL','text'],['prod','Production URL','text'],['notes','Notes','area']];
 const titleOf=r=>{const s=SECM[r.s];return (r[s.t]||(r.s==='deployment'?r.env:'')||'(untitled)')};
 
-let me=null,canWrite=false,P={},I=[],gotP=false,gotI=false,tab='feedback',view='table',q='',fs='';
+let me=null,canWrite=false,P={},I=[],gotP=false,gotI=false,tab='tasks',view='table',q='',fs='';
 try{const m=localStorage.getItem('q1-mode');if(m)applyMode(m);else applyMode('dark')}catch(e){applyMode('dark')}
 function applyMode(m){const r=document.documentElement,light=m==='light'||(m==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);r.classList.toggle('light',light);applyMode.m=m}
 
@@ -268,7 +352,8 @@ function stats(pid){
  return{mod:m.length,done,pct:m.length?Math.round(done/m.length*100):0,mBy:by(m,'status',O.mstatus),blocked:m.filter(x=>x.status==='Blocked').length,
   fb:f.length,open:f.filter(x=>!CLOSED.includes(x.status)).length,high:f.filter(x=>x.priority==='High'&&!CLOSED.includes(x.status)).length,
   tests:t.length,pass:t.filter(x=>x.result==='Pass').length,fail:t.filter(x=>x.result==='Fail').length,live:i.filter(x=>x.status==='Live').length,ints:i.length,issues:i.filter(x=>x.status==='Issue').length,
-  proto:!pr.length?'Not Started':(last.status||'Not Reviewed')};
+  proto:!pr.length?'Not Started':(last.status||'Not Reviewed'),
+  ...(()=>{const ts=itemsOf(pid,'tasks').map(taskState);return{tasks:ts.length,tConf:ts.filter(x=>x==='Confirmed').length,tIssue:ts.filter(x=>x==='Issue').length,tWait:ts.filter(x=>x==='Awaiting manager').length,tBy:O.tstate.map(v=>[v,ts.filter(x=>x===v).length])}})()};
 }
 const ring=(pct,size=64,stroke=7,col='var(--ink)')=>{const r=(size-stroke)/2,c=2*Math.PI*r;return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--glass2)" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}"/></svg><b>${pct}%</b></div>`};
 const MCOL={'Not Started':'var(--mute)','In Progress':'var(--b)','Code Review':'var(--y)',Done:'var(--g)',Blocked:'var(--r)'};
@@ -295,6 +380,7 @@ function attention(){
   for(const x of itemsOf(p.id,'integrations'))if(x.status==='Issue')out.push({p,x,k:'Integration issue',st:'Issue'});
   for(const x of itemsOf(p.id,'modules'))if(x.status==='Blocked')out.push({p,x,k:'Blocked module',st:'Blocked'});
   for(const x of itemsOf(p.id,'deployment'))if(x.status==='Planned'||x.status==='Failed')out.push({p,x,k:'Deployment '+x.status.toLowerCase(),st:x.status});
+  for(const x of itemsOf(p.id,'tasks')){const st=taskState(x);if(st==='Issue'||st==='Test failed')out.push({p,x,k:st==='Issue'?'Task sent back by manager':'Task test failed',st})}
  }
  return out;
 }
@@ -355,9 +441,11 @@ function projectFill(p){
  const s=stats(p.id),sec=SECM[tab];
  const fv=[['Client',esc(p.client)],['Project lead',esc(p.lead)],['Tech stack',esc(p.stack)],['Start',fmtD(p.start)],['Target go-live',fmtD(p.golive)],['Repo',link(p.repo)],['Staging',link(p.staging)],['Production',link(p.prod)]];
  $('#hero').innerHTML=`${ring(s.pct,96,9,pcol(p))}<div><h1>${esc(p.name)}</h1><div class="meta">${pill(p.status)}<span>Prototype ${pill(s.proto)}</span><span>${s.done}/${s.mod} modules done</span></div>${stk(s.mBy)}<dl class="facts">${fv.map(([k,v])=>`<div><dt>${k}</dt><dd>${v||'<span style="color:var(--mute)">—</span>'}</dd></div>`).join('')}</dl>${p.notes?`<p style="color:var(--mute);margin:14px 0 0;font-size:14px">${esc(p.notes)}</p>`:''}</div><button class="btn" id="editP" style="align-self:start">Edit details</button>`;
- $('#minis').innerHTML=[['Open feedback',s.open,''],['High priority open',s.high,s.high?'dn':''],['Tests passing',s.tests?Math.round(s.pass/s.tests*100)+'%':'—',s.fail?'':'up'],['Failed tests',s.fail,s.fail?'dn':''],['Integrations live',`${s.live}/${s.ints}`,s.issues?'dn':''],['Blocked modules',s.blocked,s.blocked?'dn':'']].map(([k,v,c])=>`<div class="glass mini"><small>${k}</small><b class="${c}">${v}</b></div>`).join('');
+ $('#minis').innerHTML=[['Open feedback',s.open,''],['High priority open',s.high,s.high?'dn':''],['Tests passing',s.tests?Math.round(s.pass/s.tests*100)+'%':'—',s.fail?'':'up'],['Failed tests',s.fail,s.fail?'dn':''],['Integrations live',`${s.live}/${s.ints}`,s.issues?'dn':''],['Tasks confirmed',`${s.tConf}/${s.tasks}`,s.tasks&&s.tConf===s.tasks?'up':''],['Awaiting manager',s.tWait,''],['Task issues',s.tIssue,s.tIssue?'dn':'']].map(([k,v,c])=>`<div class="glass mini"><small>${k}</small><b class="${c}">${v}</b></div>`).join('');
  $('#tabs').innerHTML=SEC.map(x=>`<button role="tab" data-tab="${x.id}" class="${x.id===tab?'on':''}">${x.name}<span>${itemsOf(p.id,x.id).length}</span></button>`).join('');
  $('#cwarn').innerHTML=tab==='credentials'?'<div class="warn">Record where each secret is kept (vault or password-manager link), never the password or key itself.</div>':'';
+ if(tab==='tasks'){tasksFill(p);return}
+ $('#tbl').classList.remove('tk');
  const sk=sec.f.find(f=>['status','result'].includes(f[0])&&f[3]);
  const fsel=$('#fs');fsel.hidden=!sk;
  if(fsel.dataset.sec!==tab){fsel.dataset.sec=tab;fsel.innerHTML=`<option value="">All</option>`+(tab==='feedback'?'<option value="__open">Still open</option>':'')+(sk?O[sk[3]].map(o=>`<option>${esc(o)}</option>`).join(''):'');fsel.value=fs}
@@ -395,17 +483,20 @@ function render(){
 function field(f,v){
  const [k,l,t,o]=f,id='f_'+k,w=t==='area';
  let inp;
- if(t==='sel')inp=`<select class="in" id="${id}" name="${k}"><option value=""></option>${O[o].map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const pidNow=editing&&editing.pid;
+ if(t==='modsel')inp=`<select class="in" id="${id}" name="${k}"><option value="">(no module)</option>${itemsOf(pidNow,'modules').map(m=>`<option value="${esc(m.id)}" ${m.id===v?'selected':''}>${esc(m.name||'(untitled)')}</option>`).join('')}</select>`;
+ else if(t==='sel')inp=`<select class="in" id="${id}" name="${k}"><option value=""></option>${O[o].map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
  else if(t==='area')inp=`<textarea class="in" id="${id}" name="${k}">${esc(v)}</textarea>`;
  else inp=`<input class="in" id="${id}" name="${k}" type="${t==='date'?'date':'text'}" value="${esc(v)}">`;
  return `<label class="${w?'w':''}" for="${id}">${l}${inp}</label>`;
 }
 let editing=null;
-function openForm(kind,rec,pid){
+function openForm(kind,rec,pid,def){
  editing={kind,rec,pid:pid||(rec&&rec.p)||location.hash.slice(3)};
  const sec=kind==='project'?null:SECM[kind],fs_=kind==='project'?PF:sec.f,p=P[editing.pid];
  const title=kind==='project'?(rec?'Edit project details':'New project'):(rec?'Edit '+sec.one:'Add '+sec.one);
- $('#frm').innerHTML=`<div style="color:var(--mute);font-size:13px;margin-bottom:4px">${kind==='project'?'Project':esc(p?p.name:'')+' · '+sec.name}</div><h3>${title}</h3>${kind==='credentials'?'<div class="warn">Do not type passwords or key values here — only the key name and where it is stored.</div>':''}<div class="fg">${fs_.map(f=>field(f,rec?rec[f[0]]:(f[0]==='raisedOn'?today():(f[0]==='status'&&kind==='feedback'?'Open':'')))).join('')}</div>
+ $('#frm').innerHTML=`<div style="color:var(--mute);font-size:13px;margin-bottom:4px">${kind==='project'?'Project':esc(p?p.name:'')+' · '+sec.name}</div><h3>${title}</h3>${kind==='credentials'?'<div class="warn">Do not type passwords or key values here — only the key name and where it is stored.</div>':''}<div class="fg">${fs_.map(f=>field(f,rec?rec[f[0]]:(def&&def[f[0]]!==undefined?def[f[0]]:(f[0]==='raisedOn'?today():(f[0]==='status'&&kind==='feedback'?'Open':''))))).join('')}</div>
+ ${rec&&rec.task&&I.some(y=>y.id===rec.task)?`<p style="margin:14px 0 0"><button type="button" class="btn" data-opentask="${esc(rec.task)}">Open the task (screenshots and videos)</button></p>`:''}
  ${rec&&rec.updatedAt?`<p style="color:var(--mute);font-size:13px;margin:14px 0 0">Last changed ${ago(rec.updatedAt)}${rec.via==='claude'?' via Claude':''}</p>`:''}
  <div class="acts"><div>${rec&&kind!=='project'?'<button type="button" class="btn dan" id="del">Delete</button>':''}</div><div><button type="button" class="btn" id="cancel">Cancel</button><button type="submit" class="btn pri">Save</button></div></div>`;
  $('#dlg').showModal();
@@ -441,7 +532,7 @@ $('#frm').addEventListener('submit',async e=>{
  if(kind==='project'){
   if(!fd.name){toast('Give the project a name.');return}
   const id=await saveProject(rec,fd);if(id){$('#dlg').close();if(!rec)location.hash='p-'+id}
- }else if(await saveItem(rec,fd,kind,pid)){$('#dlg').close();toast('Saved')}
+ }else{const nid=await saveItem(rec,fd,kind,pid);if(nid){$('#dlg').close();toast('Saved');if(kind==='tasks'&&openTid===nid)renderTask()}}
 });
 $('#frm').addEventListener('click',async e=>{
  if(e.target.id==='cancel')$('#dlg').close();
@@ -450,6 +541,175 @@ $('#frm').addEventListener('click',async e=>{
   try{await api('DELETE','/api/items/'+encodeURIComponent(editing.rec.id));I=I.filter(x=>x.id!==editing.rec.id);render();$('#dlg').close();toast('Deleted')}catch(err){toast(err.message)}
  }
 });
+
+/* ---------- tasks ---------- */
+const STEPS=[['dev','Developed'],['test','Tested'],['live','Live'],['mgr','Manager']];
+const STEP_ROLES={dev:['admin','developer'],test:['admin','developer'],live:['admin','developer'],mgr:['admin','manager']};
+const canStep=k=>!!me&&STEP_ROLES[k].includes(me.role);
+function taskState(d){
+ const m=(d.mgr||{}).state;
+ if(m==='Issue'&&!d.dev)return 'Issue';
+ if(m==='Confirmed')return 'Confirmed';
+ if(d.live)return 'Awaiting manager';
+ const t=(d.test||{}).result;
+ if(t==='Fail')return 'Test failed';
+ if(t==='Pass')return 'Ready to go live';
+ if(d.dev)return 'Needs testing';
+ return 'Not developed';
+}
+const TCOL={'Not developed':'var(--mute)','Needs testing':'var(--b)','Test failed':'var(--r)','Ready to go live':'var(--y)','Awaiting manager':'var(--p)',Issue:'var(--r)',Confirmed:'var(--g)'};
+const tstk=by=>{const tot=by.reduce((a,[,n])=>a+n,0)||1;return `<div class="stk">${by.filter(([,n])=>n).map(([k,n])=>`<i title="${esc(k)}: ${n}" style="width:${n/tot*100}%;background:${TCOL[k]}"></i>`).join('')}</div>`};
+const ICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+const ICX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const by_=v=>v?`${v.by} · ${fmtD(v.at)}`:'';
+let shut=new Set();try{shut=new Set(JSON.parse(localStorage.getItem('q1-shut')||'[]'))}catch(e){}
+const saveShut=()=>{try{localStorage.setItem('q1-shut',JSON.stringify([...shut]))}catch(e){}};
+
+function ckCell(x,k){
+ const d=x[k],t=(x.test||{}).result,m=(x.mgr||{}).state;
+ let cls='',ic='',tip='';
+ if(k==='dev'){if(d){cls='ok';ic=ICK;tip='Developed by '+by_(d)}else tip='Not developed yet'}
+ if(k==='test'){if(t==='Pass'){cls='ok';ic=ICK;tip='Passed — '+by_(x.test)}else if(t==='Fail'){cls='no';ic=ICX;tip='Failed — '+by_(x.test)}else tip=x.dev?'Waiting for testing':'Not developed yet'}
+ if(k==='live'){if(d){cls='ok';ic=ICK;tip='Live — '+by_(d)}else tip=t==='Pass'?'Ready to go live':'Not live yet'}
+ if(k==='mgr'){if(m==='Confirmed'){cls='ok';ic=ICK;tip='Confirmed by '+by_(x.mgr)}else if(m==='Issue'&&!x.dev){cls='no';ic='!';tip='Issue reported by '+by_(x.mgr)}else if(x.live){cls='wait';ic='?';tip='Waiting for manager check'}else tip=m==='Issue'?'Reopened after issue — being fixed':'Not checked yet'}
+ const quick=(k==='dev'||k==='live')&&canStep(k)&&(k==='dev'||(x.test||{}).result==='Pass'||x.live);
+ const lock=!cls&&cls!=='wait'&&((k==='test'&&!x.dev)||(k==='live'&&t!=='Pass')||(k==='mgr'&&!x.live&&m!=='Issue'));
+ return `<td class="c"><button class="ck ${cls} ${lock?'lock':''}" data-ck="${k}" data-t="${esc(x.id)}" data-q="${quick?1:''}" title="${esc(tip)}" aria-label="${esc(STEPS.find(s=>s[0]===k)[1]+': '+tip)}">${ic}</button></td>`;
+}
+function tasksFill(p){
+ const fsel=$('#fs');fsel.hidden=false;
+ if(fsel.dataset.sec!=='tasks'){fsel.dataset.sec='tasks';fsel.innerHTML=`<option value="">All tasks</option><option value="__pending">Not confirmed yet</option>`+O.tstate.map(o=>`<option>${esc(o)}</option>`).join('');fsel.value=fs}
+ $('#vw').hidden=true;$('#addRow span').textContent='Add task';
+ const tb=$('#tbl');tb.classList.add('tk');tb.style.padding='0';
+ let rows=itemsOf(p.id,'tasks');
+ if(fs)rows=rows.filter(r=>fs==='__pending'?taskState(r)!=='Confirmed':taskState(r)===fs);
+ if(q){const n=q.toLowerCase();rows=rows.filter(r=>[r.title,r.notes,r.assignee].some(v=>String(v||'').toLowerCase().includes(n)))}
+ projectFill.rows=rows;
+ const mods=itemsOf(p.id,'modules'),mids=new Set(mods.map(m=>m.id)),all=itemsOf(p.id,'tasks');
+ const groups=mods.map(m=>[m,rows.filter(r=>r.module===m.id),all.filter(r=>r.module===m.id)]);
+ const orphan=rows.filter(r=>!mids.has(r.module)),orphanAll=all.filter(r=>!mids.has(r.module));
+ if(orphanAll.length)groups.push([{id:'',name:'Not in a module',_none:1},orphan,orphanAll]);
+ const filtering=!!(q||fs);
+ const legend=`<div class="tkleg">${O.tstate.map(k=>`<span><i style="background:${TCOL[k]}"></i>${k}</span>`).join('')}<span style="margin-left:auto"><button class="btn" id="tkAll" style="min-height:34px;padding:5px 12px">${shut.size?'Expand all':'Collapse all'}</button></span></div>`;
+ const html=groups.filter(([m,r])=>!filtering||r.length).map(([m,r,a])=>{
+  const st=a.map(taskState),conf=st.filter(x=>x==='Confirmed').length,key=p.id+':'+m.id,closed=shut.has(key)&&!filtering;
+  return `<section class="glass mod ${closed?'shut':''}" data-mkey="${esc(key)}"><button class="mh" data-mtog="${esc(key)}" aria-expanded="${!closed}"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+  <div><h3>${esc(m.name||'(untitled module)')} ${m._none?'':pill(m.status)}</h3><div class="sm">${m.layer?`<span>${esc(m.layer)}</span>`:''}${m.developer?`<span>${esc(m.developer)}</span>`:''}<span>${a.length} task${a.length===1?'':'s'}</span>${st.includes('Issue')?`<span class="dn">${st.filter(x=>x==='Issue').length} issue</span>`:''}${st.includes('Awaiting manager')?`<span>${st.filter(x=>x==='Awaiting manager').length} awaiting manager</span>`:''}</div></div>
+  <div class="pg">${tstk(O.tstate.map(v=>[v,st.filter(x=>x===v).length]))}<span>${conf}/${a.length} confirmed</span></div></button>
+  ${r.length?`<div class="scroll"><table class="tt"><thead><tr><th>Task</th>${STEPS.map(([,l])=>`<th class="c">${l}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr data-task="${esc(x.id)}" tabindex="0"><td><div class="tn">${esc(x.title||'(untitled)')}</div><div class="tm">${pill(taskState(x))}${(x.round||1)>1?`<span class="rd">Round ${x.round}</span>`:''}${x.assignee?`<span>${esc(x.assignee)}</span>`:''}</div></td>${STEPS.map(([k])=>ckCell(x,k)).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="empty" style="margin:10px 12px">No tasks in this module yet.</div>`}
+  ${canWrite&&!m._none?`<div class="mfoot"><button data-addtask="${esc(m.id)}">+ Add task to ${esc(m.name||'module')}</button></div>`:''}</section>`}).join('');
+ tb.innerHTML=legend+(html||`<div class="empty">${filtering?'No tasks match this search or filter.':mods.length?'No tasks yet. Use “Add task” to break a module into features.':'Add modules first (Modules tab), then break each module into tasks here.'}</div>`);
+}
+
+/* task drawer */
+let openTid=null;
+function openTask(id){openTid=id;renderTask();if(!$('#tdlg').open)$('#tdlg').showModal();loadNotes()}
+async function loadNotes(){const id=openTid;if(!id)return;try{const ns=await api('GET','/api/tasks/'+encodeURIComponent(id)+'/notes');if(id===openTid){renderTask.notes=ns;renderTimeline()}}catch(e){toast(e.message)}}
+function stepRow(x,k,label){
+ const d=x[k],t=(x.test||{}).result,m=(x.mgr||{}).state,can=canStep(k);
+ let status='',acts='';
+ if(k==='dev'){status=d?`Done · ${esc(by_(d))}`:'Not done yet';if(can)acts=d?`<button class="btn" data-step="dev" data-v="0">Untick</button>`:`<button class="btn ok" data-step="dev" data-v="1">Mark developed</button>`}
+ if(k==='test'){status=t?`${t==='Pass'?'Passed':'Failed'} · ${esc(by_(x.test))}`:(x.dev?'Waiting for testing':'After Developed');if(can)acts=`<button class="btn ok" data-step="test" data-v="Pass" ${x.dev?'':'disabled'}>Pass</button><button class="btn dan" data-step="test" data-v="Fail" ${x.dev?'':'disabled'}>Fail</button>${t?'<button class="btn" data-step="test" data-v="">Clear</button>':''}`}
+ if(k==='live'){status=d?`Live · ${esc(by_(d))}`:(t==='Pass'?'Ready to go live':'After the test passes');if(can)acts=d?`<button class="btn" data-step="live" data-v="0">Untick</button>`:`<button class="btn ok" data-step="live" data-v="1" ${t==='Pass'?'':'disabled'}>Mark live</button>`}
+ if(k==='mgr'){status=m==='Confirmed'?`Confirmed working · ${esc(by_(x.mgr))}`:m==='Issue'&&!x.dev?`Issue reported · ${esc(by_(x.mgr))}`:x.live?'Waiting for the manager to check':(m==='Issue'?'Reopened after an issue — being fixed':'After Live');
+  if(can)acts=`${m==='Confirmed'?'<button class="btn" data-step="mgr" data-v="">Remove confirmation</button>':`<button class="btn ok" data-mform="confirm" ${x.live?'':'disabled'}>Confirm working</button>`}<button class="btn dan" data-mform="issue">Report issue</button>`}
+ const c=ckCell(x,k).replace(/^<td class="c">|<\/td>$/g,'').replace('data-ck=','data-ckx=');
+ return `<div class="step">${c}<div><b>${label}</b><small>${status}</small></div>${acts?`<div class="sa">${acts}</div>`:''}</div>`;
+}
+const fileBox=id=>`<label class="pick">${svg('plus')}Add screenshots or videos<input type="file" id="${id}" multiple accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/quicktime,video/webm"></label><div class="flist" id="${id}L"></div>`;
+function renderTask(){
+ const x=I.find(y=>y.id===openTid),b=$('#tbody');
+ if(!x){b.innerHTML='<p class="empty">This task was deleted.</p><div class="acts"><span></span><button class="btn pri" data-tclose>Close</button></div>';return}
+ const p=P[x.p],m=I.find(y=>y.id===x.module),st=taskState(x),keepForm=renderTask.form;
+ b.innerHTML=`<div class="crumb2">${esc(p?p.name:'')} · ${esc(m?m.name:'Not in a module')}</div><h3>${esc(x.title||'(untitled)')}</h3>
+ <div class="tmeta">${pill(st)}${(x.round||1)>1?`<span class="rd">Round ${x.round}</span>`:''}${x.assignee?`<span>Developer: ${esc(x.assignee)}</span>`:''}${x.updatedAt?`<span>Changed ${ago(x.updatedAt)}${x.via==='claude'?' via Claude':''}</span>`:''}${canWrite?'<button class="btn" data-tedit style="min-height:32px;padding:4px 11px;margin-left:auto">Edit</button>':''}</div>
+ ${x.notes?`<p style="margin:0 0 12px;color:var(--soft);font-size:14.5px;white-space:pre-wrap">${esc(x.notes)}</p>`:''}
+ <div class="steps">${STEPS.map(([k,l])=>stepRow(x,k,l==='Manager'?'Manager check':l)).join('')}</div>
+ ${!canStep('dev')&&!canStep('mgr')?`<p class="hint">You have ${esc(me?me.role:'')} access.</p>`:''}
+ <div id="mform"></div>
+ <p class="sl">Timeline</p><div class="tl" id="tl"><p class="hint">Loading…</p></div>
+ ${canWrite?`<div class="box" id="rbox"><textarea class="in" id="rtext" placeholder="Write a reply or update…"></textarea>${fileBox('rfiles')}<div class="row"><span class="hint">Max ${me.maxUploadMb||200} MB per file · videos are compressed automatically</span><button class="btn pri" data-reply>Send</button></div></div>`:''}
+ <div class="acts"><span></span><button class="btn pri" data-tclose>Close</button></div>`;
+ if(keepForm)showMform(keepForm,true);
+ if(renderTask.notes&&renderTask.notes[0]?.task===x.id)renderTimeline();
+}
+function showMform(kind,restore){
+ renderTask.form=kind;const f=$('#mform');if(!f)return;
+ if(restore&&f.dataset.kind===kind)return;
+ f.dataset.kind=kind;
+ f.innerHTML=kind==='issue'?`<div class="box red"><b>Report an issue</b><textarea class="in" id="mtext" placeholder="What is wrong? Steps to see it, what you expected…"></textarea><label class="hint" style="display:grid;gap:4px">Priority<select class="in" id="mprio"><option>High</option><option selected>Medium</option><option>Low</option></select></label>${fileBox('mfiles')}<div class="row"><span class="hint">The task goes back to the developer and is added to Feedback.</span><span style="display:flex;gap:8px"><button class="btn" data-mcancel>Cancel</button><button class="btn dan" data-msend="issue">Report issue</button></span></div></div>`
+ :`<div class="box grn"><b>Confirm it works</b><textarea class="in" id="mtext" placeholder="Comment (optional) — what you checked"></textarea>${fileBox('mfiles')}<div class="row"><span class="hint">Closes the linked feedback point, if any.</span><span style="display:flex;gap:8px"><button class="btn" data-mcancel>Cancel</button><button class="btn ok" data-msend="confirm">Confirm working</button></span></div></div>`;
+ $('#mtext').focus();
+}
+const fmtB=n=>n>=1048576?(n/1048576).toFixed(n>=104857600?0:1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function renderTimeline(){
+ const el=$('#tl');if(!el)return;const ns=(renderTask.notes||[]).slice().reverse();
+ if(!ns.length){el.innerHTML='<p class="hint">Nothing yet. Ticks, issues, replies and attachments appear here.</p>';return}
+ let last=null,out='';
+ for(const n of ns){
+  if(n.round!==last){out+=`<div class="rnd">Round ${n.round}</div>`;last=n.round}
+  if(n.kind==='check'){out+=`<div class="nt check">${esc(n.who)} · ${esc(n.text)} · ${ago(n.at)}</div>`;continue}
+  const files=n.files.map(f=>{
+   const mine=me&&(f.whoId===me.id||me.role==='admin'),src='/api/files/'+encodeURIComponent(f.id),x=mine?`<button class="x" data-fdel="${esc(f.id)}" title="Remove">✕</button>`:'';
+   if(f.status==='processing')return `<div class="mf vid"><div class="proc">Compressing video “${esc(f.name)}” (${fmtB(f.originalSize)})…<br>It will play here in a moment.</div></div>`;
+   if(f.kind==='image')return `<div class="mf"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(f.name)}" loading="lazy"></a><div class="cap"><span>${esc(f.name)}</span>${x}</div></div>`;
+   return `<div class="mf vid"><video controls preload="metadata" src="${src}"></video><div class="cap"><span>${esc(f.name)} · ${fmtB(f.size)}${f.originalSize>f.size?` (was ${fmtB(f.originalSize)})`:''}</span><span><a href="${src}?download=1">Download</a> ${x}</span></div></div>`;
+  }).join('');
+  const lbl=n.kind==='issue'?'<span class="pill c-r">Issue</span>':n.kind==='confirm'?'<span class="pill c-g">Confirmed</span>':'';
+  out+=`<div class="nt ${n.kind}"><div class="nh"><span class="av">${esc(n.who.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span><b>${esc(n.who)}</b><span>${esc(n.role||'')}</span><span>${ago(n.at)}</span>${lbl}</div>${n.text?`<p>${esc(n.text)}</p>`:''}${files?`<div class="media">${files}</div>`:''}</div>`;
+ }
+ el.innerHTML=out;
+}
+/* file picking + upload */
+const picked={};
+const ALLOWED=/^(image\/(png|jpeg|gif|webp)|video\/(mp4|quicktime|webm))$/;
+function pickFiles(inp){
+ const id=inp.id,arr=picked[id]=picked[id]||[],max=(me.maxUploadMb||200)*1048576;
+ for(const f of inp.files){if(!ALLOWED.test(f.type)){toast(`${f.name}: only screenshots (PNG, JPG, GIF, WebP) and videos (MP4, MOV, WebM)`);continue}if(f.size>max){toast(`${f.name} is larger than ${me.maxUploadMb||200} MB`);continue}arr.push(f)}
+ inp.value='';listFiles(id);
+}
+function listFiles(id){const L=$('#'+id+'L');if(!L)return;L.innerHTML=(picked[id]||[]).map((f,i)=>`<div><span class="nm">${esc(f.name)}</span><span class="hint">${fmtB(f.size)}</span><button type="button" data-unpick="${id}:${i}" aria-label="Remove">✕</button><div class="bar"><i id="${id}B${i}"></i></div></div>`).join('')}
+function uploadOne(nid,f,bar){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',`/api/notes/${nid}/files?name=${encodeURIComponent(f.name)}`);x.setRequestHeader('x-requested-with','q1t');x.setRequestHeader('content-type',f.type||'application/octet-stream');x.upload.onprogress=e=>{if(bar&&e.lengthComputable)bar.style.width=(e.loaded/e.total*100)+'%'};x.onload=()=>{if(x.status<300)res();else{let m='Upload failed';try{m=JSON.parse(x.responseText).detail||m}catch(e){}rej(new Error(`${f.name}: ${m}`))}};x.onerror=()=>rej(new Error(`${f.name}: upload failed (connection)`));x.send(f)})}
+let uploading=0;
+async function uploadAll(nid,id){const fs=picked[id]||[];if(!fs.length)return;uploading++;try{for(let i=0;i<fs.length;i++){try{await uploadOne(nid,fs[i],$('#'+id+'B'+i))}catch(e){toast(e.message)}}}finally{uploading--;picked[id]=[];listFiles(id)}}
+addEventListener('beforeunload',e=>{if(uploading){e.preventDefault();e.returnValue=''}});
+async function doCheck(step,v,text){try{const r=await api('POST',`/api/tasks/${encodeURIComponent(openTid)}/check`,{step,value:v,text:text||''});upsert(r.task);return r}catch(e){toast(e.message);return null}}
+$('#tdlg').addEventListener('change',e=>{if(e.target.type==='file')pickFiles(e.target)});
+$('#tdlg').addEventListener('cancel',e=>{if(uploading){e.preventDefault();toast('Wait for the upload to finish')}});
+$('#tdlg').addEventListener('close',()=>{openTid=null;renderTask.form=null;renderTask.notes=null});
+$('#tdlg').addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-tclose')){if(uploading){toast('Wait for the upload to finish');return}$('#tdlg').close();return}
+ if(t.hasAttribute('data-tedit')){const x=I.find(y=>y.id===openTid);openForm('tasks',x);return}
+ if(t.dataset.unpick){const [id,i]=t.dataset.unpick.split(':');picked[id].splice(+i,1);listFiles(id);return}
+ if(t.dataset.step){const k=t.dataset.step,v=k==='dev'||k==='live'?t.dataset.v==='1':t.dataset.v;t.disabled=true;await doCheck(k,v);return}
+ if(t.dataset.mform){showMform(t.dataset.mform);return}
+ if(t.hasAttribute('data-mcancel')){renderTask.form=null;$('#mform').innerHTML='';$('#mform').dataset.kind='';picked.mfiles=[];return}
+ if(t.dataset.msend){
+  const text=$('#mtext').value.trim(),kind=t.dataset.msend;
+  if(kind==='issue'&&!text){toast('Describe what is wrong');$('#mtext').focus();return}
+  t.disabled=true;t.textContent=picked.mfiles?.length?'Uploading…':'Saving…';
+  try{
+   let nid;
+   if(kind==='issue'){const r=await api('POST',`/api/tasks/${encodeURIComponent(openTid)}/issue`,{text,priority:$('#mprio').value});upsert(r.task);nid=r.note}
+   else{const r=await doCheck('mgr','Confirmed',text);if(!r){t.disabled=false;t.textContent='Confirm working';return}nid=r.note}
+   await uploadAll(nid,'mfiles');renderTask.form=null;$('#mform').innerHTML='';$('#mform').dataset.kind='';
+   toast(kind==='issue'?'Issue reported — the task went back to the developer':'Confirmed working');loadNotes();
+  }catch(err){toast(err.message);t.disabled=false;t.textContent=kind==='issue'?'Report issue':'Confirm working'}
+  return}
+ if(t.hasAttribute('data-reply')){
+  const text=$('#rtext').value.trim();if(!text&&!(picked.rfiles||[]).length){toast('Write a reply');return}
+  t.disabled=true;
+  try{const r=await api('POST',`/api/tasks/${encodeURIComponent(openTid)}/reply`,{text:text||'Attached files'});await uploadAll(r.note,'rfiles');$('#rtext').value='';loadNotes()}catch(err){toast(err.message)}
+  t.disabled=false;return}
+ if(t.dataset.fdel){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Remove?';return}try{await api('DELETE','/api/files/'+encodeURIComponent(t.dataset.fdel));loadNotes()}catch(err){toast(err.message)}return}
+});
+async function quickTick(b){
+ const id=b.dataset.t,k=b.dataset.ck,x=I.find(y=>y.id===id);if(!x)return;
+ if(!b.dataset.q){openTask(id);return}
+ const on=!x[k];
+ try{const r=await api('POST',`/api/tasks/${encodeURIComponent(id)}/check`,{step:k,value:on});upsert(r.task);toast(`${k==='dev'?'Developed':'Live'} ${on?'✓':'unticked'} — ${x.title}`)}catch(e){toast(e.message)}
+}
 
 /* ---------- command palette ---------- */
 let kres=[],ksel=0;
@@ -461,7 +721,7 @@ function kSearch(){
 }
 function kRender(){$('#kr').innerHTML=kres.length?kres.map((r,i)=>`<li><button data-k="${i}" class="${i===ksel?'sel':''}"><span class="tag">${r.t==='p'?'Project':esc(SECM[r.x.s].name)}</span><span><div class="tx">${esc(r.label)}</div><div style="font-size:12px;color:var(--mute)" class="tx">${esc(r.sub)}</div></span>${r.t==='i'?pill(r.x.status||r.x.result):''}</button></li>`).join(''):'<li class="empty" style="margin:8px">No matches</li>'}
 function kGo(i){const r=kres[i];if(!r)return;$('#pal').close();if(r.t==='p')location.hash='p-'+r.p.id;else openItem(r.x.id)}
-function openItem(id){const x=I.find(y=>y.id===id);if(!x)return;tab=x.s;fs='';q='';if(location.hash!=='#p-'+x.p){location.hash='p-'+x.p}else render();setTimeout(()=>openForm(x.s,x),30)}
+function openItem(id){const x=I.find(y=>y.id===id);if(!x)return;tab=x.s;fs='';q='';if(location.hash!=='#p-'+x.p){location.hash='p-'+x.p}else render();setTimeout(()=>x.s==='tasks'?openTask(x.id):openForm(x.s,x),30)}
 $('#kq').addEventListener('input',kSearch);
 $('#kq').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){ksel=Math.min(ksel+1,kres.length-1);kRender();e.preventDefault()}if(e.key==='ArrowUp'){ksel=Math.max(ksel-1,0);kRender();e.preventDefault()}if(e.key==='Enter')kGo(ksel)});
 $('#kr').addEventListener('click',e=>{const b=e.target.closest('[data-k]');b&&kGo(+b.dataset.k)});
@@ -474,9 +734,15 @@ document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
  const t=e.target.closest('#tabs [data-tab]');if(t){tab=t.dataset.tab;fs='';q='';$('#q').value='';render();return}
  const v=e.target.closest('#vw [data-v]');if(v){view=v.dataset.v;render();return}
+ const ck=e.target.closest('#tbl [data-ck]');if(ck){quickTick(ck);return}
+ const mt=e.target.closest('[data-mtog]');if(mt){const k=mt.dataset.mtog;shut.has(k)?shut.delete(k):shut.add(k);saveShut();render();return}
+ const at=e.target.closest('[data-addtask]');if(at){openForm('tasks',null,null,{module:at.dataset.addtask});return}
+ const trt=e.target.closest('#tbl [data-task]');if(trt){openTask(trt.dataset.task);return}
+ const ft=e.target.closest('[data-opentask]');if(ft){$('#dlg').close();openItem(ft.dataset.opentask);return}
  const tr=e.target.closest('#tbl [data-id]');if(tr){const r=I.find(x=>x.id===tr.dataset.id);r&&openForm(r.s,r);return}
  const id=e.target.closest('button')?.id;
  if(id==='addRow')openForm(tab,null);
+ if(id==='tkAll'){const keys=[...document.querySelectorAll('[data-mkey]')].map(x=>x.dataset.mkey);if(shut.size)shut.clear();else keys.forEach(k=>shut.add(k));saveShut();render()}
  if(id==='editP'){const p=P[location.hash.slice(3)];p&&openForm('project',p)}
  if(id==='addProject')openForm('project',null);
  if(id==='openSet'||id==='openSet2'||id==='openMe')openSettings();
@@ -493,10 +759,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openK()}
- if(e.key==='Enter'&&e.target.matches('#tbl [data-id]'))e.target.click();
+ if(e.key==='Enter'&&e.target.matches('#tbl [data-id],#tbl [data-task]'))e.target.click();
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render()}});
-document.addEventListener('change',e=>{if(e.target.id==='fs'){fs=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='fs'){fs=e.target.value;render()}if(e.target.dataset&&e.target.dataset.urole){api('PATCH','/api/users/'+e.target.dataset.urole,{role:e.target.value}).then(()=>{toast('Role changed');loadUsers()}).catch(err=>{toast(err.message);loadUsers()})}});
 document.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(c){e.dataTransfer.setData('text/plain',c.dataset.id);e.dataTransfer.effectAllowed='move'}});
 document.addEventListener('dragover',e=>{const c=e.target.closest('[data-col]');if(c){e.preventDefault();c.classList.add('over')}});
 document.addEventListener('dragleave',e=>{const c=e.target.closest('[data-col]');c&&c.classList.remove('over')});
@@ -512,7 +778,7 @@ async function openSettings(){
  if(me&&me.role==='admin'){loadUsers();if(me.connector)api('GET','/api/connector').then(r=>$('#connUrl').value=r.url).catch(()=>{});else $('#connUrl').value='Not set up: add TRACKER_MCP_TOKEN to backend/.env'}
 }
 async function loadUsers(){
- try{const us=await api('GET','/api/users');$('#users').innerHTML=us.map(u=>`<div class="u"><span><b>${esc(u.name)}</b><br><span style="color:var(--mute);font-size:13px">${esc(u.email)} · ${esc(u.role)}${u.active?'':' · disabled'}</span></span><button class="btn" data-u="${u.id}" data-body="${esc(JSON.stringify({role:u.role==='viewer'?'editor':'viewer'}))}">${u.role==='viewer'?'Allow editing':'Make viewer'}</button><button class="btn" data-u="${u.id}" data-body="${esc(JSON.stringify({active:!u.active}))}">${u.active?'Disable':'Enable'}</button></div>`).join('')}catch(e){toast(e.message)}
+ try{const us=await api('GET','/api/users');$('#users').innerHTML=us.map(u=>`<div class="u"><span><b>${esc(u.name)}</b><br><span style="color:var(--mute);font-size:13px">${esc(u.email)} · ${esc(u.role)}${u.active?'':' · disabled'}</span></span><select class="in" data-urole="${u.id}" aria-label="Role for ${esc(u.name)}" style="min-height:36px;padding:4px 8px;font-size:14px">${['developer','manager','viewer','admin'].map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${r[0].toUpperCase()+r.slice(1)}</option>`).join('')}</select><button class="btn" data-u="${u.id}" data-body="${esc(JSON.stringify({active:!u.active}))}">${u.active?'Disable':'Enable'}</button></div>`).join('')}catch(e){toast(e.message)}
 }
 $('#uf').addEventListener('submit',async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));try{await api('POST','/api/users',fd);e.target.reset();toast('Person added — share the temporary password with them privately');loadUsers()}catch(err){toast(err.message)}});
 $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));try{await api('POST','/api/password',fd);e.target.reset();toast('Password changed')}catch(err){toast(err.message)}});
@@ -527,9 +793,10 @@ function live(){
  if(es)es.close();
  es=new EventSource('/api/stream');
  es.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
-  if(m.t==='item'){upsert(m.d);if(m.d.via==='claude')toast('Claude updated: '+titleOf(m.d))}
+  if(m.t==='item'){upsert(m.d);if(m.d.via==='claude')toast('Claude updated: '+titleOf(m.d));if(openTid===m.d.id)renderTask()}
+  else if(m.t==='notes'){if(openTid===m.task)loadNotes()}
   else if(m.t==='project'){P[m.d.id]=m.d;render()}
-  else if(m.t==='delete'){I=I.filter(x=>x.id!==m.id);render()}
+  else if(m.t==='delete'){I=I.filter(x=>x.id!==m.id);render();if(openTid===m.id)renderTask()}
   else if(m.t==='reload')load()};
  es.onopen=()=>{if(live.dropped){live.dropped=false;load().catch(()=>{})}};
  es.onerror=()=>{live.dropped=true};
